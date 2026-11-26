@@ -1,0 +1,41 @@
+book_id,title,author,subject,year,copies_available,description
+B001,Introduction to Algorithms,Thomas H. Cormen,Algorithms,2022,3,Comprehensive textbook on algorithm design and analysis including sorting graphs and dynamic programming
+B002,Artificial Intelligence: A Modern Approach,Stuart Russell,Artificial Intelligence,2020,2,Standard AI textbook covering search logic machine learning and intelligent agents
+B003,Deep Learning,Ian Goodfellow,Machine Learning,2016,1,Foundations of neural networks and deep learning including CNNs and RNNs
+B004,Hands-On Machine Learning with Scikit-Learn and TensorFlow,Aurelien Geron,Machine Learning,2022,4,Practical guide to building machine learning and neural network projects in Python
+B005,Python Crash Course,Eric Matthes,Programming,2023,5,Beginner friendly introduction to Python programming with projects
+B006,Fluent Python,Luciano Ramalho,Programming,2022,2,Advanced Python features idioms and best practices
+B007,Clean Code,Robert C. Martin,Software Engineering,2008,3,Principles for writing readable maintainable code
+B008,Design Patterns,Erich Gamma,Software Engineering,1994,2,Classic catalogue of reusable object oriented design patterns
+B009,Database System Concepts,Abraham Silberschatz,Databases,2019,4,Textbook on relational databases SQL transactions and indexing
+B010,Operating System Concepts,Abraham Silberschatz,Operating Systems,2018,3,Covers processes memory management file systems and scheduling
+B011,Computer Networking: A Top-Down Approach,James Kurose,Computer Networks,2021,2,Explains networking from the application layer down to the link layer
+B012,Computer Organization and Design,David Patterson,Computer Architecture,2020,2,Hardware software interface and processor design
+B013,Data Structures and Algorithms in Java,Robert Lafore,Data Structures,2017,3,Teaches data structures like stacks queues trees and hash tables using Java
+B014,Head First Java,Kathy Sierra,Programming,2022,4,Visual and engaging introduction to Java and object oriented programming
+B015,Effective Java,Joshua Bloch,Programming,2018,2,Best practice guide for writing robust Java code
+B016,Designing Data-Intensive Applications,Martin Kleppmann,Distributed Systems,2017,1,Architecture of reliable scalable data systems and distributed databases
+B017,The Pragmatic Programmer,Andrew Hunt,Software Engineering,2019,3,Practical advice for becoming a better software developer
+B018,Speech and Language Processing,Dan Jurafsky,Natural Language Processing,2023,2,Reference on NLP language models parsing and speech recognition
+B019,Natural Language Processing with Transformers,Lewis Tunstall,Natural Language Processing,2022,2,Building NLP applications with Hugging Face transformers and large language models
+B020,Pattern Recognition and Machine Learning,Christopher Bishop,Machine Learning,2006,1,Probabilistic approach to machine learning and pattern recognition
+B021,Python for Data Analysis,Wes McKinney,Data Science,2022,4,Data wrangling with pandas NumPy and Jupyter
+B022,Storytelling with Data,Cole Nussbaumer Knaflic,Data Science,2015,2,Guide to data visualization and communicating insights
+B023,Introduction to the Theory of Computation,Michael Sipser,Theory of Computation,2012,2,Automata computability and complexity theory
+B024,Discrete Mathematics and Its Applications,Kenneth Rosen,Mathematics,2018,5,Logic sets graph theory and combinatorics for computer science
+B025,Linear Algebra and Its Applications,Gilbert Strang,Mathematics,2016,3,Vectors matrices and linear transformations with applications
+B026,Probability and Statistics for Engineers,Richard Johnson,Mathematics,2017,4,Probability distributions statistical inference and regression
+B027,Cryptography and Network Security,William Stallings,Cybersecurity,2019,2,Principles of encryption authentication and network security
+B028,The Web Application Hacker's Handbook,Dafydd Stuttard,Cybersecurity,2011,1,Finding and exploiting security flaws in web applications
+B029,Learning React,Alex Banks,Web Development,2020,3,Building modern user interfaces with React
+B030,Eloquent JavaScript,Marijn Haverbeke,Web Development,2018,4,In depth modern JavaScript programming language guide
+B031,Software Engineering: A Practitioner's Approach,Roger Pressman,Software Engineering,2019,3,Covers software process requirements design testing and project management
+B032,Reinforcement Learning: An Introduction,Richard Sutton,Artificial Intelligence,2018,1,Foundations of reinforcement learning algorithms and agents
+B033,Building LLM Powered Applications,Valentina Alto,Artificial Intelligence,2024,2,Creating applications with large language models LangChain and prompt engineering
+B034,Cloud Computing: Concepts Technology and Architecture,Thomas Erl,Cloud Computing,2013,2,Introduction to cloud platforms virtualization and service models
+B035,Docker Deep Dive,Nigel Poulton,Cloud Computing,2023,2,Practical guide to containers Docker and deployment
+B036,Wings of Fire,A. P. J. Abdul Kalam,Biography,1999,6,Autobiography of the missile scientist and former President of India
+B037,Atomic Habits,James Clear,Self Improvement,2018,5,Practical framework for building good habits and breaking bad ones
+B038,Rich Dad Poor Dad,Robert Kiyosaki,Finance,1997,3,Personal finance lessons on assets investing and financial independence
+B039,The Alchemist,Paulo Coelho,Fiction,1988,4,Novel about a shepherd boy following his dream
+B040,Digital Image Processing,Rafael Gonzalez,Image Processing,2018,2,Image enhancement filtering segmentation and computer vision foundations
