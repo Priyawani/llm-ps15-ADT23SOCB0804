@@ -26,3 +26,8 @@ Supports Gemini, Groq, OpenAI or local Ollama via `LLM_PROVIDER` in `.env`.
 
 ## Screenshots
 _Add 1–2 screenshots here._
+![Query 1](screenshots/1.png)
+
+![Query 2](screenshots/2.png)
+
+![Query 3](screenshots/3.png)
