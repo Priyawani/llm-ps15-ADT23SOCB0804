@@ -7,13 +7,15 @@ import re
 
 import pandas as pd
 from dotenv import load_dotenv
-from openai import OpenAI
+from openai import OpenAI, NotFoundError
 
 load_dotenv()
 
 CATALOGUE_PATH = os.path.join(os.path.dirname(__file__), "catalogue.csv")
 SEARCH_COLUMNS = ["title", "author", "subject", "description"]
 MAX_ROWS_TO_LLM = 12
+_RESOLVED_MODEL = None
+_SKIP_MODEL_PARTS = ("image", "tts", "audio", "live", "embedding", "guard", "whisper")
 
 STOPWORDS = {
     "i", "me", "my", "we", "a", "an", "the", "and", "or", "of", "to", "in", "on",
@@ -92,6 +94,24 @@ def get_client() -> tuple[OpenAI, str]:
     return OpenAI(api_key=api_key, base_url=base_url), model
 
 
+def _list_model_ids(client: OpenAI) -> list[str]:
+    return [m.id for m in client.models.list()]
+
+
+def _pick_chat_model(provider: str, model_ids: list[str]) -> str | None:
+    wanted = {"gemini": "flash", "groq": "llama"}.get(provider)
+    candidates = [
+        mid for mid in model_ids
+        if not any(part in mid.lower() for part in _SKIP_MODEL_PARTS)
+        and (not wanted or wanted in mid.lower())
+    ]
+    if not candidates:
+        return None
+    candidates.sort(key=lambda mid: tuple(int(n) for n in re.findall(r"\d+", mid)[:3]), reverse=True)
+    candidates.sort(key=lambda mid: ("lite" in mid.lower(), "preview" in mid.lower()))
+    return candidates[0]
+
+
 def recommend(df: pd.DataFrame, query: str) -> tuple[str, pd.DataFrame]:
     """Return (answer_text, matched_rows)."""
     matched = filter_catalogue(df, query)
@@ -102,13 +122,38 @@ def recommend(df: pd.DataFrame, query: str) -> tuple[str, pd.DataFrame]:
             matched,
         )
     client, model = get_client()
+    if _RESOLVED_MODEL:
+        model = _RESOLVED_MODEL
     user_msg = f"Student request: {query}\n\nMatching catalogue rows:\n{rows_to_text(matched)}"
-    resp = client.chat.completions.create(
-        model=model,
-        temperature=0.3,
-        messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": user_msg},
-        ],
-    )
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": user_msg},
+    ]
+
+    def chat(model_name: str):
+        return client.chat.completions.create(
+            model=model_name,
+            temperature=0.3,
+            messages=messages,
+        )
+
+    try:
+        resp = chat(model)
+    except NotFoundError:
+        provider = os.getenv("LLM_PROVIDER", "gemini").lower()
+        try:
+            ids = _list_model_ids(client)
+        except Exception as exc:
+            raise RuntimeError(
+                f"Could not list models for provider '{provider}' after a 404: {type(exc).__name__}: {exc}"
+            ) from exc
+        chosen = _pick_chat_model(provider, ids)
+        if not chosen:
+            raise RuntimeError(
+                f"No usable chat model for provider '{provider}'. "
+                f"Models visible to this key: {', '.join(ids) or '(none)'}"
+            ) from None
+        print(f"[library_bot] Chosen model: {chosen} | add to .env: LLM_MODEL={chosen}")
+        _RESOLVED_MODEL = chosen
+        resp = chat(chosen)
     return resp.choices[0].message.content, matched

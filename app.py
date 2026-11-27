@@ -37,7 +37,7 @@ if query := st.chat_input("What would you like to read?"):
             try:
                 answer, matched = recommend(df, query)
             except Exception as e:  # API key missing, rate limit, network, etc.
-                answer, matched = f"⚠️ Something went wrong: {e}", None
+                answer, matched = f"⚠️ Something went wrong: {type(e).__name__}: {e}", None
         st.markdown(answer)
         if show_matches and matched is not None and not matched.empty:
             st.dataframe(matched.drop(columns=["_search"]), hide_index=True)
